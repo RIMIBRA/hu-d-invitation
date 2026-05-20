@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub-IIT Burkina Faso | Appui Technologique Agroalimentaire</title>
+  <meta name="description" content="Hub-IIT Burkina Faso — Dispositif d'appui technologique de proximité pour les MPME de transformation agroalimentaire à Ouagadougou et Bobo-Dioulasso." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Variables ────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:   #E07B27;
+      --orange-d: #B85E15;
+      --orange-l: #FAE9D4;
+      --green:    #2E7D32;
+      --green-l:  #E8F5E9;
+      --gold:     #D4A017;
+      --sand:     #F5ECD4;
+      --earth:    #7B4E2D;
+      --dark:     #1C1209;
+      --gray:     #6B6B6B;
+      --light:    #FDFAF5;
+      --white:    #FFFFFF;
+      --shadow:   0 4px 24px rgba(28,18,9,.10);
+      --radius:   14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── Navbar ───────────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(253,250,245,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(224,123,39,.15);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      transition: box-shadow .3s;
+    }
+
+    .navbar.scrolled { box-shadow: var(--shadow); }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.1rem; color: var(--orange);
+    }
+
+    .nav-brand .logo-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: .9rem; font-weight: 800;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--dark);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .2s, transform .15s !important;
+    }
+
+    .nav-cta:hover { background: var(--orange-d) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: .3s; }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(28,18,9,.75) 0%, rgba(224,123,39,.40) 100%),
+        url('https://images.unsplash.com/photo-1612286710168-1690328bb8bd?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--light), transparent);
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      color: white; font-size: .8rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 50px;
+      letter-spacing: .04em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #5EE87A; animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: white; margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0,0,0,.3);
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,.88);
+      max-width: 520px; margin-bottom: 36px;
+    }
+
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700; font-size: .95rem;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(224,123,39,.5);
+    }
+
+    .btn-primary:hover { background: var(--orange-d); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(224,123,39,.6); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.6);
+      color: white;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 600; font-size: .95rem;
+      transition: background .2s, border-color .2s;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.15); border-color: white; }
+
+    .hero-stats {
+      margin-top: 56px;
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+
+    .hero-stat { color: white; }
+
+    .hero-stat strong {
+      display: block; font-size: 2rem; font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+    }
+
+    .hero-stat span { font-size: .82rem; opacity: .8; }
+
+    /* ── Section Commons ──────────────────────────────────── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--orange); font-size: .78rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 28px; height: 3px;
+      background: var(--orange); border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: var(--gray);
+      max-width: 600px; line-height: 1.7;
+    }
+
+    .section-header { margin-bottom: 56px; }
+
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+    .text-center .section-label { justify-content: center; }
+    .text-center .section-label::before { display: none; }
+    .text-center .section-label::after {
+      content: '';
+      width: 28px; height: 3px;
+      background: var(--orange); border-radius: 2px;
+    }
+
+    /* ── À Propos ─────────────────────────────────────────── */
+    .about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+
+    .about-visual img {
+      width: 100%; height: 420px; object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .about-card {
+      position: absolute; bottom: 24px; left: 24px; right: 24px;
+      background: white;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 16px;
+    }
+
+    .about-card-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .about-card-text strong { font-size: .95rem; display: block; }
+    .about-card-text span { font-size: .82rem; color: var(--gray); }
+
+    .about-content { }
+
+    .about-content p { color: var(--gray); margin-bottom: 20px; font-size: 1.02rem; }
+
+    .about-pillars {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-top: 32px;
+    }
+
+    .pillar {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 18px;
+      background: var(--light);
+      border-radius: 12px;
+      border-left: 4px solid var(--orange);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .pillar:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+
+    .pillar-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    .pillar-text strong { font-size: .92rem; display: block; margin-bottom: 3px; }
+    .pillar-text span { font-size: .83rem; color: var(--gray); }
+
+    /* ── Services ─────────────────────────────────────────── */
+    .services { background: var(--sand); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 12px rgba(28,18,9,.07);
+      transition: transform .25s, box-shadow .25s;
+      border-bottom: 4px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(28,18,9,.13);
+      border-bottom-color: var(--orange);
+    }
+
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 20px;
+    }
+
+    .service-icon.orange { background: var(--orange-l); }
+    .service-icon.green  { background: var(--green-l); }
+    .service-icon.gold   { background: #FFF8E1; }
+
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .service-card p  { font-size: .9rem; color: var(--gray); line-height: 1.65; }
+
+    .service-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px;
+    }
+
+    .tag {
+      font-size: .75rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 50px;
+      background: var(--orange-l); color: var(--orange);
+    }
+
+    .tag.green { background: var(--green-l); color: var(--green); }
+    .tag.gold  { background: #FFF8E1; color: var(--gold); }
+
+    /* ── Filières ─────────────────────────────────────────── */
+    .filieres { background: var(--white); }
+
+    .filieres-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .filiere-card {
+      background: var(--light);
+      border: 1px solid rgba(224,123,39,.15);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      text-align: center;
+      transition: background .2s, border-color .2s, transform .2s;
+      cursor: default;
+    }
+
+    .filiere-card:hover {
+      background: var(--orange-l);
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
+
+    .filiere-emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+    .filiere-card h3 { font-size: .95rem; font-family: 'Inter', sans-serif; font-weight: 600; margin-bottom: 6px; }
+    .filiere-card p  { font-size: .8rem; color: var(--gray); }
+
+    /* ── Impact ───────────────────────────────────────────── */
+    .impact {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--earth) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    .impact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+
+    .impact .section-title { color: white; }
+    .impact .section-sub { color: rgba(255,255,255,.7); }
+    .impact .section-label { color: var(--gold); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .impact-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: background .25s, transform .25s;
+    }
+
+    .impact-card:hover {
+      background: rgba(255,255,255,.13);
+      transform: translateY(-4px);
+    }
+
+    .impact-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 800;
+      color: var(--gold); display: block;
+      margin-bottom: 6px;
+    }
+
+    .impact-label { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.5; }
+
+    .impact-divider {
+      width: 40px; height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+
+    /* ── Carte / Présence ─────────────────────────────────── */
+    .presence { background: var(--sand); }
+
+    .presence-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .map-container {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 380px; background: var(--orange-l);
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%; height: 100%; border: none;
+    }
+
+    .cities { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+
+    .city-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: white; border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(28,18,9,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .city-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+    .city-pin {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: var(--orange-l);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .city-info strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .city-info span  { font-size: .84rem; color: var(--gray); }
+    .city-date {
+      display: inline-block; margin-top: 8px;
+      font-size: .75rem; font-weight: 600; color: var(--orange);
+      background: var(--orange-l); padding: 3px 10px; border-radius: 50px;
+    }
+
+    /* ── Partenaires ──────────────────────────────────────── */
+    .partners { background: var(--white); }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .partner-card {
+      border: 1px solid rgba(224,123,39,.18);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .partner-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .partner-logo {
+      width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .partner-logo.p1 { background: #FFF3E0; }
+    .partner-logo.p2 { background: var(--green-l); }
+    .partner-logo.p3 { background: #E3F2FD; }
+    .partner-logo.p4 { background: #FCE4EC; }
+
+    .partner-card h3 { font-size: .95rem; margin-bottom: 6px; font-family: 'Inter', sans-serif; font-weight: 700; }
+    .partner-card p  { font-size: .8rem; color: var(--gray); }
+
+    /* ── Comment Rejoindre ────────────────────────────────── */
+    .join { background: var(--light); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: linear-gradient(to right, var(--orange-l), var(--orange), var(--orange-l));
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center; padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+
+    .step-number {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      color: white; font-size: 1.5rem; font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 20px rgba(224,123,39,.4);
+      border: 3px solid white;
+    }
+
+    .step h3 { font-size: 1rem; margin-bottom: 8px; font-family: 'Inter', sans-serif; font-weight: 700; }
+    .step p  { font-size: .85rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── CTA Banner ───────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-d) 100%);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .cta-banner h2 { color: white; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 14px; }
+    .cta-banner p  { color: rgba(255,255,255,.85); font-size: 1.05rem; max-width: 540px; margin: 0 auto 32px; }
+
+    .btn-white {
+      display: inline-block;
+      background: white; color: var(--orange);
+      padding: 14px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,.18);
+      transition: transform .15s, box-shadow .2s;
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.24); }
+
+    /* ── Contact ──────────────────────────────────────────── */
+    .contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      background: var(--orange-l);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .contact-item-text strong { display: block; font-size: .92rem; margin-bottom: 4px; }
+    .contact-item-text span  { font-size: .88rem; color: var(--gray); }
+
+    .contact-form {
+      background: var(--light);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+    .form-group label { font-size: .84rem; font-weight: 600; color: var(--dark); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: white; border: 1px solid rgba(28,18,9,.12);
+      border-radius: 10px; padding: 12px 16px;
+      font-family: 'Inter', sans-serif; font-size: .9rem;
+      color: var(--dark);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(224,123,39,.12);
+    }
+
+    .form-group textarea { height: 110px; resize: vertical; }
+
+    .btn-submit {
+      width: 100%; background: var(--orange); color: white;
+      padding: 14px; border-radius: 10px; border: none;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+
+    .btn-submit:hover { background: var(--orange-d); transform: translateY(-1px); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.75);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .nav-brand { color: white; margin-bottom: 14px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+
+    .footer-col h4 {
+      color: white; font-family: 'Inter', sans-serif; font-size: .9rem;
+      font-weight: 700; margin-bottom: 16px;
+      letter-spacing: .02em;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: .85rem; color: rgba(255,255,255,.6);
+      transition: color .2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .social-links { display: flex; gap: 10px; margin-top: 20px; }
+
+    .social-link {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+
+    .social-link:hover { background: var(--orange); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: .82rem;
+    }
+
+    .footer-bottom .badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.06); padding: 6px 12px; border-radius: 50px;
+    }
+
+    /* ── Scroll to top ────────────────────────────────────── */
+    .scroll-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--orange); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(224,123,39,.5);
+      border: none;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity .3s, transform .3s, background .2s;
+      z-index: 50;
+    }
+
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { background: var(--orange-d); }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .about-grid     { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual   { order: -1; }
+      .services-grid  { grid-template-columns: repeat(2, 1fr); }
+      .filieres-grid  { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid    { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid  { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid     { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .steps-grid::before { display: none; }
+      .presence-grid  { grid-template-columns: 1fr; }
+      .contact-grid   { grid-template-columns: 1fr; }
+      .footer-grid    { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--white); border-top: 1px solid rgba(224,123,39,.15);
+        padding: 24px 5%; gap: 20px;
+        box-shadow: var(--shadow);
+      }
+      .services-grid  { grid-template-columns: 1fr; }
+      .filieres-grid  { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid    { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid  { grid-template-columns: 1fr 1fr; }
+      .steps-grid     { grid-template-columns: 1fr; }
+      .form-row       { grid-template-columns: 1fr; }
+      .footer-grid    { grid-template-columns: 1fr; }
+      .footer-bottom  { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 60px 5%; }
+      .filieres-grid  { grid-template-columns: 1fr 1fr; }
+      .impact-grid    { grid-template-columns: 1fr 1fr; }
+      .partners-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar">
+    <a class="nav-brand" href="#">
+      <div class="logo-badge">IIT</div>
+      <span>Hub-IIT <span style="opacity:.5;font-weight:400">Burkina</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#filieres">Filières</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">Ouagadougou · Bobo-Dioulasso · Burkina Faso</div>
+      <h1>L'innovation <span>technologique</span> au service des artisans du Sahel</h1>
+      <p>Hub-IIT accompagne les micro, petites et moyennes entreprises de transformation agroalimentaire avec un appui technique de proximité, pour produire mieux et accéder aux marchés.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Être accompagné →</a>
+        <a href="#about" class="btn-outline">Découvrir Hub-IIT</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>150+</strong>
+          <span>Entreprises accompagnées</span>
+        </div>
+        <div class="hero-stat">
+          <strong>400+</strong>
+          <span>Demandes d'appui traitées</span>
+        </div>
+        <div class="hero-stat">
+          <strong>70%+</strong>
+          <span>Taux de résolution</span>
+        </div>
+        <div class="hero-stat">
+          <strong>2020</strong>
+          <span>Lancement à Ouagadougou</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── À Propos ── -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <img
+          src="https://images.unsplash.com/photo-1473605768212-7e1f2c756179?w=800&q=80"
+          alt="Agriculture et transformation agroalimentaire en Afrique de l'Ouest"
+        />
+        <div class="about-card">
+          <div class="about-card-icon">🌱</div>
+          <div class="about-card-text">
+            <strong>Dispositif certifié par l'AFD</strong>
+            <span>Réseau déployé dans 4 pays sahéliens</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">À propos de Hub-IIT</div>
+        <h2 class="section-title">Un appui technologique de <em>proximité</em></h2>
+        <p>Hub-IIT (Hub d'Innovation et d'Initiatives Technologiques) est un dispositif d'appui technologique conçu pour moderniser les pratiques des micro, petites et moyennes entreprises agroalimentaires (MPME) au Burkina Faso et dans le Sahel.</p>
+        <p>Implémenté par <strong>Afrique Verte Burkina</strong> en partenariat avec l'<strong>IRSAT</strong> et initié par l'ONG française <strong>Tech-Dev</strong>, Hub-IIT a démarré ses activités à Ouagadougou en mars 2020 avant de s'étendre à Bobo-Dioulasso.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🔬</div>
+            <div class="pillar-text">
+              <strong>Appui technique personnalisé</strong>
+              <span>Des technologues se déplacent directement sur les sites de production pour analyser et améliorer les processus.</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📚</div>
+            <div class="pillar-text">
+              <strong>Banque de données technologiques</strong>
+              <span>Plus de 100 notes et guides pratiques disponibles pour répondre aux problématiques des MPME.</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <div class="pillar-text">
+              <strong>Mise en réseau avec les équipementiers</strong>
+              <span>Un réseau solide de fabricants de machines partenaires pour faciliter l'acquisition d'équipements adaptés.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section class="services" id="services">
+    <div class="section-header text-center">
+      <div class="section-label">Nos Services</div>
+      <h2 class="section-title">Comment Hub-IIT vous accompagne</h2>
+      <p class="section-sub">Des référent·e·s technologues qualifiés, disponibles à la fois en permanence et en déplacement sur vos sites de production.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon orange">🏭</div>
+        <h3>Visite sur site de production</h3>
+        <p>Nos technologues se rendent directement dans vos locaux pour analyser vos processus, identifier les goulots d'étranglement et proposer des améliorations concrètes et immédiates.</p>
+        <div class="service-tags">
+          <span class="tag">Diagnostic</span>
+          <span class="tag">Optimisation</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon green">💡</div>
+        <h3>Permanences & consultations</h3>
+        <p>Accueil des producteurs lors de créneaux dédiés pour répondre à toutes questions techniques : formulation, hygiène, conservation, emballage, certification, mise aux normes.</p>
+        <div class="service-tags">
+          <span class="tag green">Conseil</span>
+          <span class="tag green">Formation</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon gold">🔧</div>
+        <h3>Mise en relation équipementiers</h3>
+        <p>Hub-IIT facilite le contact avec des fabricants locaux de machines (presses, broyeurs, pasteurisateurs…) pour des équipements sur mesure, adaptés à vos capacités et filières.</p>
+        <div class="service-tags">
+          <span class="tag gold">Équipement</span>
+          <span class="tag gold">Réseau</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon orange">📊</div>
+        <h3>Amélioration qualité produits</h3>
+        <p>Accompagnement pour l'amélioration des recettes, des conditions de transformation et du conditionnement afin d'accéder à des marchés plus exigeants (grande distribution, export).</p>
+        <div class="service-tags">
+          <span class="tag">Qualité</span>
+          <span class="tag">Marchés</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon green">🎓</div>
+        <h3>Formation des jeunes entrepreneurs</h3>
+        <p>Ateliers pratiques destinés aux jeunes transformateurs et artisans : bonnes pratiques d'hygiène alimentaire, gestion de la production, maîtrise des coûts et rentabilité.</p>
+        <div class="service-tags">
+          <span class="tag green">Jeunesse</span>
+          <span class="tag green">Entrepreneuriat</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon gold">📑</div>
+        <h3>Accès à la banque de savoirs</h3>
+        <p>Consultation de plus de 100 fiches techniques et guides pratiques validés par des experts pour répondre aux défis courants de la transformation agroalimentaire locale.</p>
+        <div class="service-tags">
+          <span class="tag gold">Documentation</span>
+          <span class="tag gold">Innovation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Filières ── -->
+  <section class="filieres" id="filieres">
+    <div class="section-header text-center">
+      <div class="section-label">Filières couvertes</div>
+      <h2 class="section-title">Un appui multi-filières</h2>
+      <p class="section-sub">Hub-IIT accompagne les MPME formelles et informelles dans toutes les filières locales de transformation agroalimentaire et cosmétique.</p>
+    </div>
+    <div class="filieres-grid">
+      <div class="filiere-card">
+        <span class="filiere-emoji">🌾</span>
+        <h3>Céréales</h3>
+        <p>Mil, sorgho, maïs, riz — transformation, mouture, fermentation</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🥭</span>
+        <h3>Fruits & Légumes</h3>
+        <p>Séchage, jus, confitures, produits de cueillette locaux</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🥛</span>
+        <h3>Produits Laitiers</h3>
+        <p>Lait fermenté, fromage, beurre de karité, yaourts artisanaux</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🫒</span>
+        <h3>Produits Oléagineux</h3>
+        <p>Huile d'arachide, de sésame, beurre de karité alimentaire</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🥩</span>
+        <h3>Produits Carnés & Pêche</h3>
+        <p>Séchage, fumage, salaison, boucherie artisanale</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🌰</span>
+        <h3>Anacarde & Cacao</h3>
+        <p>Décorticage, transformation locale de noix de cajou</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🧴</span>
+        <h3>Cosmétiques</h3>
+        <p>Savons, huiles essentielles, produits de soin à base d'ingrédients locaux</p>
+      </div>
+      <div class="filiere-card">
+        <span class="filiere-emoji">🫚</span>
+        <h3>Autres Transformations</h3>
+        <p>Légumineuses, épices, boissons traditionnelles, condiments</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Impact ── -->
+  <section class="impact" id="impact">
+    <div class="section-header text-center">
+      <div class="section-label">Notre Impact</div>
+      <h2 class="section-title">Des résultats concrets depuis 2020</h2>
+      <p class="section-sub">En moins de deux ans d'activité, Hub-IIT Burkina a démontré la pertinence du modèle d'appui technologique de proximité.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="impact-number">150+</span>
+        <div class="impact-label">Entreprises agroalimentaires suivies à Ouagadougou et Bobo-Dioulasso</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">400+</span>
+        <div class="impact-label">Demandes d'appui technique enregistrées depuis le lancement</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">70%+</span>
+        <div class="impact-label">Des demandes traitées dans les délais par les référents technologues</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">10+</span>
+        <div class="impact-label">Commandes d'équipements réalisées via le réseau d'équipementiers partenaires</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">100+</span>
+        <div class="impact-label">Fiches techniques et guides pratiques disponibles dans la banque de savoirs</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">2</span>
+        <div class="impact-label">Antennes actives — Ouagadougou (mars 2020) et Bobo-Dioulasso (mars 2021)</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">4</span>
+        <div class="impact-label">Pays sahéliens couverts par le réseau Hub-IIT (Mali, Sénégal, Tchad, Burkina)</div>
+        <div class="impact-divider"></div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">5ans</span>
+        <div class="impact-label">De financement AFD pour le déploiement du réseau dans le Sahel depuis 2018</div>
+        <div class="impact-divider"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Présence ── -->
+  <section class="presence" id="presence">
+    <div class="section-header">
+      <div class="section-label">Présence territoriale</div>
+      <h2 class="section-title">Nous sommes à votre proximité</h2>
+      <p class="section-sub">Hub-IIT est présent dans les deux principales villes du Burkina Faso pour couvrir au mieux les besoins des MPME de transformation.</p>
+    </div>
+    <div class="presence-grid">
+      <div class="map-container">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-1.7%2C11.8%2C-1.4%2C12.5&layer=mapnik&marker=12.3569%2C-1.5353"
+          allowfullscreen
+          title="Carte Ouagadougou"
+        ></iframe>
+      </div>
+      <div>
+        <div class="cities">
+          <div class="city-card">
+            <div class="city-pin">📍</div>
+            <div class="city-info">
+              <strong>Ouagadougou — Siège principal</strong>
+              <span>Antenne principale du Hub-IIT Burkina, inaugurée en mars 2020. Centre de permanences, visites de terrain, formation et mise en réseau des artisans et PME de la capitale.</span>
+              <span class="city-date">Actif depuis mars 2020</span>
+            </div>
+          </div>
+          <div class="city-card">
+            <div class="city-pin">📍</div>
+            <div class="city-info">
+              <strong>Bobo-Dioulasso — Antenne régionale</strong>
+              <span>Deuxième antenne du dispositif, ouverte en mars 2021 pour couvrir les besoins des MPME de l'ouest du Burkina Faso, deuxième pôle économique du pays.</span>
+              <span class="city-date">Actif depuis mars 2021</span>
+            </div>
+          </div>
+          <div class="city-card" style="border-left: 4px solid var(--gold);">
+            <div class="city-pin" style="background:#FFF8E1">🌍</div>
+            <div class="city-info">
+              <strong>Réseau régional Sahel</strong>
+              <span>Hub-IIT s'inscrit dans un réseau de 7 dispositifs répartis au Mali, Sénégal, Tchad et Burkina Faso, tous reliés par une plateforme de partage de savoirs technologiques.</span>
+              <span class="city-date" style="color:var(--gold);background:#FFF8E1">4 pays · 7 dispositifs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partenaires ── -->
+  <section class="partners" id="partenaires">
+    <div class="section-header text-center">
+      <div class="section-label">Nos Partenaires</div>
+      <h2 class="section-title">Un écosystème de confiance</h2>
+      <p class="section-sub">Hub-IIT s'appuie sur un réseau de partenaires institutionnels, techniques et financiers engagés pour le développement du Sahel.</p>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="partner-logo p1">🌿</div>
+        <h3>Afrique Verte Burkina</h3>
+        <p>ONG locale qui implémente le dispositif Hub-IIT au Burkina Faso et assure le suivi opérationnel des activités.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo p2">🔬</div>
+        <h3>IRSAT — CNRST</h3>
+        <p>Institut de Recherche en Sciences Appliquées et Technologies, partenaire technique scientifique du dispositif.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo p3">🌐</div>
+        <h3>Tech-Dev</h3>
+        <p>ONG française initiatrice du réseau Hub-IIT, coordinatrice régionale et garante de la méthodologie dans les 4 pays.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo p4">🏦</div>
+        <h3>AFD — Agence Française de Développement</h3>
+        <p>Bailleur principal, financeur du déploiement du réseau Hub-IIT dans le Sahel depuis juillet 2018 sur 5 ans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Comment rejoindre ── -->
+  <section class="join" id="rejoindre">
+    <div class="section-header text-center">
+      <div class="section-label">Comment être accompagné</div>
+      <h2 class="section-title">Rejoindre Hub-IIT en 4 étapes</h2>
+      <p class="section-sub">Le processus d'accompagnement est simple, gratuit pour les MPME éligibles, et adapté à chaque situation.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Premier contact</h3>
+        <p>Contactez-nous par téléphone, en vous présentant à l'antenne ou en remplissant le formulaire en ligne pour décrire votre activité et votre besoin.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Diagnostic initial</h3>
+        <p>Un·e référent·e technologue évalue votre situation lors d'un entretien ou d'une visite sur votre site de production.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Plan d'accompagnement</h3>
+        <p>Un plan d'actions personnalisé est élaboré avec vous : amélioration process, équipements, formation, mise en réseau.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Suivi & montée en gamme</h3>
+        <p>Un suivi régulier est assuré pour mesurer les progrès, résoudre les nouveaux défis et vous connecter aux marchés.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ── -->
+  <div class="cta-banner">
+    <h2>Vous transformez un produit alimentaire ?</h2>
+    <p>Que vous soyez artisan, groupement informel ou PME formelle, Hub-IIT a une solution pour vous accompagner vers plus de qualité et de compétitivité.</p>
+    <a href="#contact" class="btn-white">Demander un accompagnement gratuit</a>
+  </div>
+
+  <!-- ── Contact ── -->
+  <section class="contact" id="contact">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Parlez-nous de votre activité</h2>
+      <p class="section-sub">Notre équipe de technologues est disponible pour répondre à vos questions et organiser une première rencontre.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Adresse — Ouagadougou</strong>
+            <span>Ouagadougou, Burkina Faso<br/>Antenne Hub-IIT / Afrique Verte Burkina</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Téléphone</strong>
+            <span>Contactez l'antenne de Ouagadougou<br/>ou Bobo-Dioulasso directement</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-item-text">
+            <strong>Réseau Hub-IIT</strong>
+            <span>hub-iit.org · endagrafsahel.org<br/>tech-dev.org</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-item-text">
+            <strong>Horaires de permanence</strong>
+            <span>Lundi – Vendredi : 8h00 – 17h00<br/>Visites terrain sur rendez-vous</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📘</div>
+          <div class="contact-item-text">
+            <strong>Suivez-nous sur Facebook</strong>
+            <span>HUB IIT Burkina Faso<br/>Actualités, success stories, événements</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="margin-bottom:24px;font-size:1.3rem;">Envoyer une demande</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Prénom *</label>
+            <input type="text" id="fname" placeholder="ex. Aminata" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Nom *</label>
+            <input type="text" id="lname" placeholder="ex. Ouédraogo" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Téléphone *</label>
+          <input type="tel" id="phone" placeholder="+226 XX XX XX XX" />
+        </div>
+        <div class="form-group">
+          <label for="filiere">Filière d'activité *</label>
+          <select id="filiere">
+            <option value="">— Choisir une filière —</option>
+            <option>Céréales (mil, sorgho, maïs…)</option>
+            <option>Fruits et légumes</option>
+            <option>Produits laitiers</option>
+            <option>Produits oléagineux</option>
+            <option>Produits carnés et pêche</option>
+            <option>Anacarde et cacao</option>
+            <option>Cosmétiques locaux</option>
+            <option>Autre transformation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Décrivez votre besoin *</label>
+          <textarea id="message" placeholder="Parlez-nous de votre activité, de vos défis actuels, ou du type d'accompagnement souhaité…"></textarea>
+        </div>
+        <button class="btn-submit" type="button" onclick="handleSubmit()">Envoyer ma demande →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="logo-badge">IIT</div>
+          <span>Hub-IIT Burkina Faso</span>
+        </div>
+        <p>Dispositif d'appui technologique aux micro, petites et moyennes entreprises de transformation agroalimentaire au Burkina Faso. Un réseau fort de 4 pays sahéliens.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" title="Facebook">📘</a>
+          <a class="social-link" href="#" title="WhatsApp">💬</a>
+          <a class="social-link" href="#" title="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#services">Nos services</a></li>
+          <li><a href="#filieres">Filières couvertes</a></li>
+          <li><a href="#impact">Notre impact</a></li>
+          <li><a href="#presence">Présence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Partenaires</h4>
+        <ul>
+          <li><a href="#">Afrique Verte Burkina</a></li>
+          <li><a href="#">IRSAT — CNRST</a></li>
+          <li><a href="#">Tech-Dev</a></li>
+          <li><a href="#">AFD</a></li>
+          <li><a href="#">Réseau Hub-IIT Sahel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="#">Banque de savoirs</a></li>
+          <li><a href="#">Guides pratiques</a></li>
+          <li><a href="#">Fiches techniques</a></li>
+          <li><a href="#">Actualités</a></li>
+          <li><a href="#contact">Nous contacter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Hub-IIT Burkina Faso · Afrique Verte Burkina / Tech-Dev · AFD</span>
+      <div class="badge">
+        🌾 <span>Ensemble pour l'agro-transformation sahélienne</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scroll to top ── -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    const scrollTop = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      scrollTop.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Mobile hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu on nav-link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Animated counters
+    function animateCounter(el, target, suffix = '') {
+      let start = 0;
+      const duration = 1800;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // Intersection Observer for counters
+    const impactNumbers = document.querySelectorAll('.impact-number');
+    const counterData = [150, 400, 70, 10, 100, 2, 4, 5];
+    const counterSuffix = ['+', '+', '%+', '+', '+', '', '', 'ans'];
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          impactNumbers.forEach((el, i) => {
+            animateCounter(el, counterData[i], counterSuffix[i]);
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    if (document.querySelector('.impact-grid')) {
+      observer.observe(document.querySelector('.impact-grid'));
+    }
+
+    // Form submission — connecté au back-end
+    async function handleSubmit() {
+      const btn = document.querySelector('.btn-submit');
+      const fields = ['fname', 'lname', 'phone', 'filiere', 'message'];
+      const empty = fields.filter(id => !document.getElementById(id).value.trim());
+      if (empty.length > 0) {
+        document.getElementById(empty[0]).focus();
+        document.getElementById(empty[0]).style.borderColor = '#D32F2F';
+        setTimeout(() => document.getElementById(empty[0]).style.borderColor = '', 2000);
+        return;
+      }
+
+      // Envoi au serveur
+      btn.textContent = 'Envoi en cours…';
+      btn.disabled = true;
+      btn.style.opacity = '.7';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prenom:    document.getElementById('fname').value.trim(),
+            nom:       document.getElementById('lname').value.trim(),
+            telephone: document.getElementById('phone').value.trim(),
+            filiere:   document.getElementById('filiere').value,
+            message:   document.getElementById('message').value.trim()
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          btn.textContent = '✓ Demande envoyée ! Nous vous contacterons sous 48h.';
+          btn.style.background = '#2E7D32';
+          btn.style.opacity = '1';
+          fields.forEach(id => document.getElementById(id).value = '');
+          setTimeout(() => {
+            btn.textContent = 'Envoyer ma demande →';
+            btn.style.background = '';
+            btn.disabled = false;
+          }, 5000);
+        } else {
+          throw new Error(data.error || 'Erreur serveur');
+        }
+      } catch (e) {
+        btn.textContent = '⚠ Erreur — réessayez';
+        btn.style.background = '#D32F2F';
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        setTimeout(() => {
+          btn.textContent = 'Envoyer ma demande →';
+          btn.style.background = '';
+        }, 3000);
+      }
+    }
+
+    // Smooth reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.service-card, .filiere-card, .partner-card, .city-card, .step, .pillar').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>

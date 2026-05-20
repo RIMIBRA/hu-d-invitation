@@ -1,0 +1,13 @@
+{
+  "name": "hub-iit-burkina",
+  "version": "1.0.0",
+  "description": "Site web Hub-IIT Burkina Faso - Appui technologique agroalimentaire",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
